@@ -1,0 +1,56 @@
+@startuml
+title Terminplaner der THM – Use-Case-Diagramm (Beschreibung 1)
+left to right direction
+
+actor "Studierende" as Studierende
+actor "Lehrende" as Lehrende
+actor "Sekretariat" as Sekretariat
+actor "Anmeldedienst des\nRechenzentrums" as Anmeldedienst
+
+rectangle "Terminplaner" {
+  usecase "Sprechstunde anlegen" as Anlegen
+  usecase "In 15-Minuten-Zeitfenster\naufteilen" as Aufteilen
+  usecase "Freies Zeitfenster buchen\n(Erweiterungspunkt: Verfügbarkeit geprüft)" as Buchen
+  usecase "Auf Warteliste setzen lassen" as Warteliste
+  usecase "Eigene Buchung stornieren" as Stornieren
+  usecase "Sprechstunde absagen" as Absagen
+  usecase "Mit Hochschulkonto anmelden" as Anmelden
+  usecase "Alle Personen mit Buchung\nüber Absage benachrichtigen" as AbsageNachricht
+  usecase "Lehrperson über Stornierung\nbenachrichtigen" as StornoNachricht
+  usecase "Buchung als iCal-Datei\nherunterladen" as ICal
+}
+
+Studierende -- Buchen
+Studierende -- Warteliste
+Studierende -- Stornieren
+Studierende -- ICal
+Studierende -- AbsageNachricht
+Lehrende -- Anlegen
+Lehrende -- Absagen
+Lehrende -- StornoNachricht
+Sekretariat -- Anlegen
+Anmeldedienst -- Anmelden
+
+Anlegen ..> Aufteilen : <<include>>
+Buchen ..> Anmelden : <<include>>
+Stornieren ..> Anmelden : <<include>>
+Anlegen ..> Anmelden : <<include>>
+Absagen ..> Anmelden : <<include>>
+Warteliste ..> Buchen : <<extend>>\n[Sprechstunde ausgebucht]
+Absagen ..> AbsageNachricht : <<include>>
+Stornieren ..> StornoNachricht : <<include>>
+
+note right of Anlegen
+  Angaben: Datum, Beginn, Ende und Ort.
+  Sekretariate legen Sprechstunden nur
+  für die von ihnen betreuten Lehrenden an.
+end note
+
+note right of Anmelden
+  Vor Buchen, Stornieren, Anlegen und Absagen
+  ist eine gültige Anmeldung erforderlich.
+  Der Anmeldedienst prüft deren Gültigkeit.
+  Eine bereits gültige Anmeldung erfordert
+  keine erneute Eingabe der Zugangsdaten.
+end note
+@enduml
