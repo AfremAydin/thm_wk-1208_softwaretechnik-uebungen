@@ -2,19 +2,17 @@
 
 ## Aufgabe 1 — Use-Case-Diagramm
 
-- **Gemeinsamkeiten:** Der Agent hat dieselben vier Akteure und die wesentlichen Anwendungsfälle wie in meiner Handzeichnung erkannt. Auch die Beziehungen für die Warteliste und die Benachrichtigungen wurden berücksichtigt.
-- **Zusätzliche Anwendungsfälle:** Der Agent hat „In 15-Minuten-Zeitfenster aufteilen“ als eigenständigen Use-Case ergänzt. Diese Funktion steht zwar in der Beschreibung, ist meiner Einschätzung nach aber eher ein interner Verarbeitungsschritt.
-- **Anmeldung:** Der Agent hat die Anmeldung über `«include»` mit den geschützten Anwendungsfällen verbunden. In meiner Handzeichnung habe ich stattdessen die beteiligten Akteure direkt mit dem Anwendungsfall „Mit Hochschulkonto anmelden“ verbunden.
-- **Beziehungen:** Die `«include»`- und `«extend»`-Beziehungen für Benachrichtigungen und Warteliste sind grundsätzlich korrekt. Allerdings fehlte im ursprünglichen Agentendiagramm die ausdrückliche Angabe des Erweiterungspunkts.
-- **Anmeldedienst:** Der Agent hat den Anmeldedienst des Rechenzentrums korrekt als externen Akteur dargestellt. Das Diagramm ist durch die vielen sich kreuzenden Verbindungslinien jedoch unübersichtlicher als meine Handzeichnung.
+- **Gemeinsamkeiten:** Der Agent hat dieselben vier Akteure und die wesentlichen Anwendungsfälle wie in meiner Handzeichnung dargestellt.
+- **Unterschiede:** Der Agent hat die Aufteilung in 15-Minuten-Zeitfenster als eigenen Anwendungsfall ergänzt. Außerdem hat er die Anmeldung über `«include»` modelliert und zusätzliche `«extend»`-Beziehungen verwendet.
+- **Bewertung:** Die Modellierung ist weitgehend korrekt. Allerdings fehlte ein Erweiterungspunkt, und die vielen Verbindungslinien machen das Diagramm unübersichtlich.
 
-**Meine Korrektur in `usecase.puml`:** Ich habe beim Anwendungsfall „Freies Zeitfenster buchen“ den Erweiterungspunkt „Verfügbarkeit geprüft“ ergänzt. Dieser fehlte im ursprünglichen Diagramm des Agenten und ist wichtig, damit die bedingte Erweiterung durch die Warteliste eindeutig nachvollziehbar ist.
+**Meine Korrektur in `usecase.puml`:** Ich habe beim Anwendungsfall „Freies Zeitfenster buchen“ den Erweiterungspunkt „Verfügbarkeit geprüft“ ergänzt, damit die Wartelistenfunktion eindeutig zugeordnet werden kann.
 
 ## Aufgabe 2 — Aktivitätsdiagramm
 
-- Der Agent hat den Buchungsablauf aus Beschreibung 2 weitgehend korrekt umgesetzt. Im Gegensatz zu meiner Handzeichnung hat er „Zeitfenster auswählen“ und „Anliegen eintragen“ als zwei getrennte Aktionen dargestellt. Die Wiederholung bei einem inzwischen vergebenen Zeitfenster und die drei parallelen Aktionen mit anschließender Synchronisation sind korrekt modelliert. Einen wesentlichen fachlichen Fehler habe ich nicht festgestellt. Ich habe die Beschriftung der Verfügbarkeitsprüfung selbst präzisiert, damit deutlicher wird, dass die Verfügbarkeit unmittelbar vor dem Eintragen der Buchung erneut geprüft werden muss.
+Der Agent hat den Buchungsablauf weitgehend korrekt dargestellt. Anders als in meiner Handzeichnung hat er die Auswahl des Zeitfensters und die Eingabe des Anliegens getrennt. Auch die erneute Auswahl bei einem vergebenen Zeitfenster und die drei parallelen Aktionen wurden berücksichtigt. Ich habe lediglich die Verfügbarkeitsprüfung genauer beschriftet.
 
-**Die Änderung um die Warteliste:** Der Agent hat nach der Anzeige der freien Zeitfenster eine zusätzliche Prüfung eingefügt, ob die Sprechstunde vollständig ausgebucht ist. Ist dies der Fall, kann die Studentin entscheiden, ob sie sich auf die Warteliste setzen lassen möchte. Bei Zustimmung wird sie eingetragen, bei Ablehnung endet der Vorgang ohne Buchung. Die neue Verzweigung ist korrekt positioniert und wird auch bei einer erneuten Auswahl durchlaufen. Der bestehende Buchungsablauf einschließlich der drei parallelen Aktionen blieb unverändert. Damit hat der Agent die gewünschte Erweiterung umgesetzt, ohne unnötige Änderungen vorzunehmen.
+**Erweiterung um die Warteliste:** Der Agent hat eine Prüfung ergänzt, ob die Sprechstunde ausgebucht ist. In diesem Fall kann sich die Studentin auf die Warteliste setzen lassen oder den Vorgang beenden. Der ursprüngliche Buchungsablauf blieb erhalten.
 
 ## Aufgabe 3 — Klassendiagramm
 
@@ -26,7 +24,7 @@
 | fehlende oder abweichende Multiplizitäten | 1 | 0 |
 | Assoziation statt Komposition | 0 | 0 |
 
-**Was die Regeln behoben haben und was nicht:** Durch meine Modellierungsregeln hat der Agent die Multiplizität zwischen Sekretariat und Lehrperson von `1..*` auf `2..*` angepasst. Außerdem hat der Agent den Datentyp String durch Text ersetzt. Beide Bezeichnungen sind für textuelle Attribute geeignet, weshalb ich dies nicht als Behebung eines Modellierungsfehlers werte. Die bereits korrekten Beziehungen und die Komposition zwischen Sprechstunde und Zeitfenster blieben erhalten. Die zusätzliche Klasse `Hochschulkonto` wurde weiterhin verwendet. Da das Hochschulkonto ausdrücklich in der Fallbeschreibung erwähnt wird, werte ich diese Modellierung nicht als erfunden. Insgesamt haben die Regeln die einzige von mir gezählte Abweichung behoben, ohne neue Fehler einzuführen.
+**Was die Regeln behoben haben und was nicht:** Der Agent hat die Multiplizität zwischen Sekretariat und Lehrperson von `1..*` auf `2..*` geändert. Dabei interpretiere ich „mehrere“ als mindestens zwei. Außerdem wurde `String` durch `Text` ersetzt, was ich nicht als Fehlerkorrektur werte. Die zusätzliche Klasse `Hochschulkonto` ist durch die Fallbeschreibung begründet. Insgesamt wurde die von mir festgestellte Abweichung behoben.
 
 ### Meine Regeln für Datenmodelle
 
@@ -39,30 +37,32 @@
 
 ## Aufgabe 4 — Zustandsdiagramm
 
-<!-- Schritt 5: jede Abweichung, welche der Agent gemeldet hat, mit Ihrem
-     Urteil (berechtigt / nicht berechtigt) und einem Satz Begründung. -->
+Der Agent hat mein Zustandsdiagramm mit Beschreibung 4 verglichen und keine Abweichungen festgestellt.
 
 | Abweichung laut Agent | Urteil | Begründung |
 |---|---|---|
-| … | … | … |
+| Keine Abweichungen | Keine Bewertung erforderlich | Alle Zustände, Übergänge und Bedingungen sind korrekt dargestellt. |
+
+Die Zustände `abgesagt`, `wahrgenommen` und `verfallen` haben keine ausgehenden Übergänge und sind damit abschließend.
 
 ## Ein System, vier Sichten
-
-<!-- Vor der nächsten Vorlesung. -->
 
 ### Was kommt mehrfach vor?
 
 | Element | Use-Case | Aktivität | Klassen | Zustand |
 |---|---|---|---|---|
-| … | … | … | … | … |
-
-<!-- Je Zelle: unter welchem Namen und in welcher Form das Element dort
-     vorkommt (Akteur, Use-Case, Aktion, Klasse, Zustand …), oder „—“. -->
+| Studierende | Akteur | Buchung durchführen | `Student` | — |
+| Sprechstunde | Anlegen und absagen | Sprechstunde auswählen | `Sprechstunde` | Absage |
+| Zeitfenster | Zeitfenster buchen | Auswählen und buchen | `Zeitfenster` | `frei`, `gebucht` usw. |
+| Buchung | Buchen und stornieren | Buchung eintragen | `Buchung` | Buchen und stornieren |
 
 ### Wo passt es nicht zusammen?
 
-- …
+- **Bezeichnungen:** Im Use-Case-Diagramm heißt es „Studierende“, im Klassendiagramm `Student`. Gemeint ist dieselbe Rolle.
+- **Warteliste:** Sie kommt im Use-Case- und Aktivitätsdiagramm vor, fehlt aber im Klassendiagramm, da Beschreibung 3 keine entsprechenden Daten vorgibt.
 
 ### Aus „Zeitfenster“ wird „Termin“
 
-**Stellen:** … in … Dateien
+**Stellen:** `usecase.puml`, `aktivitaet.puml`, `klassen.md` und `zustand.md`.
+
+Ein freies Zeitfenster wird durch eine Buchung zu einem vereinbarten Termin. Im Aktivitätsdiagramm wird die Buchung eingetragen, im Klassendiagramm mit dem Zeitfenster verknüpft und im Zustandsdiagramm durch den Wechsel von `frei` zu `gebucht` dargestellt. Der Begriff „Termin“ wird dabei nicht als eigene Klasse oder eigener Zustand verwendet.
