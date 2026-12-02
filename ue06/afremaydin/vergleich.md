@@ -1,10 +1,5 @@
 # Von Hand und mit dem Agenten — Terminplaner für die THM
 
-<!-- Aufgaben 1 bis 4 des Übungsblatts und „Vor der nächsten Vorlesung“.
-     Ersetzen Sie jedes „…“ durch Ihre Angabe und fügen Sie so viele
-     Zeilen hinzu, wie Sie benötigen. Löschen Sie die Kommentare, sobald
-     Sie fertig sind. -->
-
 ## Aufgabe 1 — Use-Case-Diagramm
 
 - **Gemeinsamkeiten:** Der Agent hat dieselben vier Akteure und die wesentlichen Anwendungsfälle wie in meiner Handzeichnung erkannt. Auch die Beziehungen für die Warteliste und die Benachrichtigungen wurden berücksichtigt.
@@ -17,15 +12,9 @@
 
 ## Aufgabe 2 — Aktivitätsdiagramm
 
-<!-- Schritt 4: Was stimmte am Diagramm des Agenten nicht, und was haben
-     Sie verbessert? -->
+- Der Agent hat den Buchungsablauf aus Beschreibung 2 weitgehend korrekt umgesetzt. Im Gegensatz zu meiner Handzeichnung hat er „Zeitfenster auswählen“ und „Anliegen eintragen“ als zwei getrennte Aktionen dargestellt. Die Wiederholung bei einem inzwischen vergebenen Zeitfenster und die drei parallelen Aktionen mit anschließender Synchronisation sind korrekt modelliert. Einen wesentlichen fachlichen Fehler habe ich nicht festgestellt. Ich habe die Beschriftung der Verfügbarkeitsprüfung selbst präzisiert, damit deutlicher wird, dass die Verfügbarkeit unmittelbar vor dem Eintragen der Buchung erneut geprüft werden muss.
 
-- …
-
-**Die Änderung um die Warteliste:** …
-
-<!-- Schritt 7: Hat der Agent nur ergänzt, was verlangt war? Ist die neue
-     Verzweigung richtig eingefügt? -->
+**Die Änderung um die Warteliste:** Der Agent hat nach der Anzeige der freien Zeitfenster eine zusätzliche Prüfung eingefügt, ob die Sprechstunde vollständig ausgebucht ist. Ist dies der Fall, kann die Studentin entscheiden, ob sie sich auf die Warteliste setzen lassen möchte. Bei Zustimmung wird sie eingetragen, bei Ablehnung endet der Vorgang ohne Buchung. Die neue Verzweigung ist korrekt positioniert und wird auch bei einer erneuten Auswahl durchlaufen. Der bestehende Buchungsablauf einschließlich der drei parallelen Aktionen blieb unverändert. Damit hat der Agent die gewünschte Erweiterung umgesetzt, ohne unnötige Änderungen vorzunehmen.
 
 ## Aufgabe 3 — Klassendiagramm
 
